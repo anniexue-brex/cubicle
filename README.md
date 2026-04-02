@@ -35,3 +35,7 @@ packages/
   utils/              Shared utilities
   plans/              Shared constants
 ```
+
+
+https://github.com/user-attachments/assets/de127f97-dc2d-404d-b1a3-f1e049f5da67
+
