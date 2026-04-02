@@ -1,0 +1,3 @@
+{
+  "extends": "@cubicle/tsconfig/base.json"
+}

@@ -1,0 +1,12 @@
+:root {
+  --radius: 0.125rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+*:focus {
+  outline: none;
+}
