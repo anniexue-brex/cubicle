@@ -38,13 +38,13 @@ function MetricCard({
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+        <CardTitle className="text-xs font-medium text-muted-foreground">
           {title}
         </CardTitle>
-        <Icon size={16} className="text-muted-foreground" />
+        <Icon size={14} className="text-muted-foreground" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
+        <div className="text-xl font-bold">{value}</div>
         <p className="text-xs text-muted-foreground mt-1">
           <span className={trend === "up" ? "text-green-600" : "text-red-500"}>
             {trend === "up" ? "+" : ""}{change}
@@ -76,18 +76,18 @@ function RecentItem({
           <p className="text-xs text-muted-foreground">{detail}</p>
         </div>
       </div>
-      <Badge variant="secondary" className="text-xs font-normal">{badge}</Badge>
+      <Badge variant="secondary">{badge}</Badge>
     </div>
   );
 }
 
 export default function OverviewPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">The Grand Collection</h1>
-          <p className="text-muted-foreground text-sm">
+          <h1 className="text-xl font-bold">The Grand Collection</h1>
+          <p className="text-muted-foreground text-xs">
             Whan that Aprille with his shoures soote. The droghte of March hath perced to the roote.
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function OverviewPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <MetricCard
           title="Manuscripts"
           value="1,247"
@@ -134,12 +134,12 @@ export default function OverviewPage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="lg:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 items-stretch">
+        <Card className="lg:col-span-2 flex flex-col">
           <CardHeader>
             <CardTitle className="text-base">Acquisitions by era</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-1 flex flex-col justify-end">
             <div className="flex items-end gap-2 h-[200px]">
               {[
                 { h: 30, label: "Medieval" },
@@ -169,12 +169,12 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="flex flex-col">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">By medium</CardTitle>
             <Badge variant="secondary">All time</Badge>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="flex-1 flex flex-col justify-between">
             {[
               { label: "Oil on canvas", pct: 38, color: "bg-primary" },
               { label: "Watercolour", pct: 22, color: "bg-primary/70" },
@@ -182,12 +182,12 @@ export default function OverviewPage() {
               { label: "Sculpture", pct: 14, color: "bg-primary/30" },
               { label: "Mixed media", pct: 8, color: "bg-primary/15" },
             ].map((item) => (
-              <div key={item.label} className="space-y-1">
-                <div className="flex justify-between text-sm">
-                  <span>{item.label}</span>
+              <div key={item.label} className="space-y-1 py-3 first:pt-0 last:pb-0">
+                <div className="flex justify-between text-xs">
+                  <span className="font-medium">{item.label}</span>
                   <span className="text-muted-foreground">{item.pct}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-accent">
+                <div className="h-1 rounded-full bg-accent">
                   <div
                     className={`h-full rounded-full ${item.color}`}
                     style={{ width: `${item.pct}%` }}
@@ -199,7 +199,7 @@ export default function OverviewPage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Recent acquisitions</CardTitle>

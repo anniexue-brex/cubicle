@@ -159,7 +159,7 @@ const works = [
 
 export default function TransactionsPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div className="flex items-center gap-2">
         <div className="relative flex-1 max-w-sm">
           <Search
@@ -207,24 +207,24 @@ export default function TransactionsPage() {
                 <TableCell>
                   <Checkbox />
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">{work.year}</TableCell>
+                <TableCell className="text-muted-foreground">{work.year}</TableCell>
                 <TableCell>
-                  <span className="text-sm font-medium">{work.title}</span>
+                  <span className="font-medium">{work.title}</span>
                 </TableCell>
-                <TableCell className="text-sm">{work.artist}</TableCell>
-                <TableCell className="text-sm text-muted-foreground">{work.medium}</TableCell>
+                <TableCell>{work.artist}</TableCell>
+                <TableCell className="text-muted-foreground">{work.medium}</TableCell>
                 <TableCell>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <div
-                      className={`w-2.5 h-2.5 rounded-sm ${work.period.color}`}
+                      className={`w-2 h-2 rounded-sm ${work.period.color}`}
                     />
-                    <span className="text-sm">{work.period.name}</span>
+                    <span>{work.period.name}</span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">{work.location}</TableCell>
+                <TableCell className="text-muted-foreground">{work.location}</TableCell>
                 <TableCell>
                   {work.status && (
-                    <Badge variant="outline" className="text-xs font-normal">
+                    <Badge variant="outline">
                       {work.status}
                     </Badge>
                   )}

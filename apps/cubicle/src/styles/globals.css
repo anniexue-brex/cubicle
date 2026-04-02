@@ -10,3 +10,7 @@ body {
 *:focus {
   outline: none;
 }
+
+.lucide {
+  stroke-width: 1.5px;
+}
